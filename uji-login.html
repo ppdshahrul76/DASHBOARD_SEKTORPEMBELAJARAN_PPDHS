@@ -1,1 +1,148 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
 
+  <title>Ujian Log Masuk DELIMa</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background: linear-gradient(135deg, #061020, #153b60);
+      color: #edf4ff;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    main {
+      width: 100%;
+      max-width: 560px;
+      padding: 35px 25px;
+      border: 1px solid #c7a55f;
+      border-top: 4px solid #f1d18a;
+      border-radius: 20px;
+      background: #09192e;
+      text-align: center;
+    }
+
+    h1 {
+      color: #f5d58b;
+      font-size: 28px;
+    }
+
+    p {
+      color: #bfcee0;
+      line-height: 1.8;
+    }
+
+    #butangGoogle {
+      display: flex;
+      justify-content: center;
+      margin: 25px 0;
+    }
+
+    #mesej {
+      overflow-wrap: anywhere;
+    }
+
+    .berjaya {
+      color: #9eebbc;
+    }
+
+    .ralat {
+      color: #ffb3bf;
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <h1>Dashboard Sektor Pembelajaran</h1>
+
+    <p>
+      Ujian log masuk Google<br>
+      Gunakan akaun DELIMa moe-dl.edu.my.
+    </p>
+
+    <div id="butangGoogle"></div>
+
+    <p id="mesej" role="status" aria-live="polite">
+      Sedang memuatkan butang Google…
+    </p>
+  </main>
+
+  <script>
+    function maklum(teks, kelas) {
+      const mesej = document.getElementById('mesej');
+      mesej.textContent = teks;
+      mesej.className = kelas || '';
+    }
+
+    function terimaLogMasuk(jawapan) {
+      if (!jawapan || !jawapan.credential) {
+        maklum('Google tidak mengembalikan maklumat log masuk.', 'ralat');
+        return;
+      }
+
+      /*
+        Ujian ini hanya mengesahkan aliran butang Google.
+        Token tidak dipaparkan, disimpan atau dihantar.
+        Pengesahan identiti dan domain pada pelayan
+        akan dibuat dalam sambungan dashboard sebenar.
+      */
+      maklum(
+        'Respons log masuk Google berjaya diterima. ' +
+        'Ujian butang selesai; sambungan data dashboard belum diaktifkan.',
+        'berjaya'
+      );
+    }
+
+    function mulaGoogle() {
+      try {
+        google.accounts.id.initialize({
+          client_id:
+            '212038427494-tubc2g66dulodqdnqhd4ns65smsnp5q6.apps.googleusercontent.com',
+          callback: terimaLogMasuk,
+          hd: 'moe-dl.edu.my',
+          auto_select: false
+        });
+
+        google.accounts.id.renderButton(
+          document.getElementById('butangGoogle'),
+          {
+            theme: 'outline',
+            size: 'large',
+            text: 'signin_with',
+            shape: 'rectangular'
+          }
+        );
+
+        maklum('Tekan butang Google untuk menguji log masuk.');
+
+      } catch (ralat) {
+        maklum(
+          'Butang Google gagal dimuatkan: ' + ralat.message,
+          'ralat'
+        );
+      }
+    }
+  </script>
+
+  <script
+    src="https://accounts.google.com/gsi/client"
+    async
+    defer
+    onload="mulaGoogle()"
+    onerror="maklum('Sambungan kepada Google gagal. Muat semula halaman.', 'ralat')">
+  </script>
+</body>
+</html>

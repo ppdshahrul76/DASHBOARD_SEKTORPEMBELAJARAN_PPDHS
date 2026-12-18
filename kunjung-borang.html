@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Borang Kunjung Bimbing PPDHS</title>
+  <script src="config.js"></script>
+  <script src="assets/connection.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 35px 16px;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: #edf4ff;
+      background:
+        radial-gradient(
+          ellipse at top right,
+          #24547b,
+          transparent 60%
+        ),
+        linear-gradient(135deg, #061020, #102a48);
+    }
+
+    .bekas {
+      max-width: 900px;
+      margin: auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .label {
+      color: #e5c47d;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+    }
+
+    h1 {
+      margin: 12px 0;
+      font-size: clamp(28px, 5vw, 40px);
+      color: #ffe3a1;
+    }
+
+    header p {
+      color: #becfe1;
+      line-height: 1.7;
+    }
+
+    form {
+      padding: 32px;
+      border: 1px solid #bd9a5a;
+      border-top: 4px solid #f1cf83;
+      border-radius: 20px;
+      background: #091a30ed;
+      box-shadow: 0 20px 55px #00000035;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .penuh {
+      grid-column: 1 / -1;
+    }
+
+    .medan {
+      min-width: 0;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 9px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #f3d99f;
+    }
+
+    input:not([type="checkbox"]),
+    select,
+    textarea {
+      display: block;
+      width: 100%;
+      min-width: 0;
+      padding: 13px;
+      border: 1px solid #4e6886;
+      border-radius: 9px;
+      background: #061224;
+      color: #edf4ff;
+      font: inherit;
+      font-size: 15px;
+      color-scheme: dark;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 110px;
+    }
+
+    input:not([type="checkbox"]):focus,
+    select:focus,
+    textarea:focus {
+      outline: 2px solid #e7c579;
+      outline-offset: 3px;
+    }
+
+    .nota {
+      margin: 8px 0 0;
+      color: #aabed4;
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    #jawatan {
+      min-height: 20px;
+    }
+
+    #tarikhPaparan {
+      color: #f0d397;
+      font-weight: 600;
+    }
+
+    .aspek-bimbingan {
+      margin: 0;
+      padding: 20px;
+      min-width: 0;
+      border: 1px solid #806b42;
+      border-radius: 12px;
+      background: #10243b;
+    }
+
+    .aspek-bimbingan legend {
+      padding: 0 8px;
+      color: #f3d99f;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .aspek-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .aspek-pilihan {
+      position: relative;
+      display: block;
+      margin: 0;
+      cursor: pointer;
+    }
+
+    .aspek-pilihan input {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 19px;
+      height: 19px;
+      margin: 0;
+      accent-color: #d9b563;
+    }
+
+    .aspek-pilihan span {
+      display: block;
+      min-height: 50px;
+      padding: 14px 12px 14px 43px;
+      border: 1px solid #4e6886;
+      border-radius: 9px;
+      color: #dce7f5;
+      background: #07172a;
+      font-size: 14px;
+      overflow-wrap: anywhere;
+    }
+
+    .aspek-pilihan input:checked + span {
+      border-color: #edcc80;
+      color: #ffe6ab;
+      background: #65502255;
+      box-shadow: 0 0 12px #d5ae4720;
+    }
+
+    .aspek-pilihan input:focus-visible + span {
+      outline: 2px solid #f3d99f;
+      outline-offset: 3px;
+    }
+
+    #pratonton {
+      display: block;
+      width: 100%;
+      max-height: 480px;
+      margin-top: 16px;
+      border: 1px solid #9c804a;
+      border-radius: 12px;
+      background: #061224;
+      object-fit: contain;
+    }
+
+    .tindakan {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    button {
+      padding: 14px 24px;
+      border: 1px solid #f5dc9e;
+      border-radius: 10px;
+      background: linear-gradient(
+        120deg, #ac7d32, #f8dfa1, #c3913f
+      );
+      color: #22190b;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    button.sekunder {
+      background: #102842;
+      color: #e7d5ac;
+      border-color: #60768d;
+    }
+
+    button:disabled {
+      opacity: 0.55;
+      cursor: wait;
+    }
+
+    button:focus-visible {
+      outline: 3px solid #36dcff;
+      outline-offset: 3px;
+    }
+
+    #mesej {
+      margin: 20px 0 0;
+      line-height: 1.7;
+      overflow-wrap: anywhere;
+    }
+
+    #mesej.ralat {
+      color: #ffb4bf;
+    }
+
+    #mesej.berjaya {
+      color: #9ef0bd;
+    }
+
+    footer {
+      padding-top: 24px;
+      text-align: center;
+      font-size: 11px;
+      color: #a6bbd1;
+      line-height: 1.8;
+      letter-spacing: 1px;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 24px 12px;
+      }
+
+      form {
+        padding: 23px 18px;
+      }
+
+      .grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .tindakan button {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .aspek-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    .logo-ppd {
+  display: block;
+  width: 140px;
+  height: 140px;
+  margin: 0 auto 18px;
+  object-fit: contain;
+}
+
+#pegawai,
+#guru {
+  height: 50px;
+}
+
+@media (max-width: 600px) {
+  .logo-ppd {
+    width: 110px;
+    height: 110px;
+  }
+}
+/* Besarkan logo dan rapatkan dengan tajuk. */
+header .logo-ppd {
+  display: block;
+  width: 260px;
+  height: auto;
+  max-width: 100%;
+  margin: 0 auto 8px;
+  object-fit: contain;
+}
+
+@media (max-width: 600px) {
+  header .logo-ppd {
+    width: 210px;
+  }
+}
+  
+.login-panel{min-height:85vh;display:grid;place-items:center}
+.login-card{width:100%;max-width:600px;padding:32px 22px;text-align:center;border:1px solid #c7a55f;border-top:4px solid #f1cf83;border-radius:20px;background:#091a30ed}
+.login-card p{line-height:1.8;overflow-wrap:anywhere;color:#bfcee0}
+#googleLogin{display:flex;justify-content:center;margin:24px 0}
+.akaun-borang{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:22px;color:#bfd0e1;font-size:12px}
+.pautan-kembali{color:#f3d99f;text-decoration:underline;text-underline-offset:4px}
+</style>
+</head>
+
+<body>
+<section id="loginPanel" class="login-panel">
+ <div class="login-card"><h1>Borang Kunjung Bimbing</h1>
+ <p>Sektor Pembelajaran · PPD Hulu Selangor</p>
+ <div id="googleLogin"></div><p id="loginMessage" role="status" aria-live="polite">Sedang menyediakan sambungan…</p>
+ <p class="nota">Log masuk menggunakan akaun DELIMa moe-dl.edu.my.</p>
+ <a class="pautan-kembali" href="./">Kembali ke dashboard</a></div>
+</section>
+
+<div id="dashboardApp" hidden>
+  <main class="bekas">
+<div class="akaun-borang"><a class="pautan-kembali" href="./">← Dashboard</a><span id="loginUser"></span><button type="button" class="sekunder" id="logoutButton">Log Keluar</button></div>
+    <header>
+  <img
+    class="logo-ppd"
+    id="ppdhsLogo" hidden
+    alt="Logo PPD Hulu Selangor"
+    width="140"
+    height="140">
+
+  <h1>Borang Kunjung Bimbing</h1>
+
+  <p>
+    Sektor Pembelajaran<br>
+    Mendekati dan Menyantuni
+  </p>
+</header>
+
+    <form id="borang">
+      <div class="grid">
+
+        <div class="medan penuh">
+          <label for="pegawai">Pegawai pembimbing *</label>
+          <select id="pegawai" required disabled>
+            <option value="">Sedang memuatkan pegawai…</option>
+          </select>
+          <p id="jawatan" class="nota"></p>
+        </div>
+
+        <div class="medan">
+          <label for="sekolah">Nama Sekolah dibimbing *</label>
+          <input
+            id="sekolah"
+            maxlength="250"
+            placeholder="Contoh: SK Bukit Beruntung"
+            required>
+        </div>
+
+        <div class="medan">
+          <label for="tarikh">Tarikh bimbingan *</label>
+          <input
+            id="tarikh"
+            type="date"
+            min="1900-01-01"
+            max="9998-12-31"
+            required>
+
+          <p id="tarikhPaparan" class="nota" aria-live="polite"></p>
+
+          <p class="nota">
+            Tahun bimbingan ditentukan daripada tarikh ini.
+          </p>
+        </div>
+
+        <div class="medan penuh">
+  <label for="guru">Nama guru dibimbing *</label>
+
+  <input
+    id="guru"
+    type="text"
+    maxlength="2000"
+    placeholder="Masukkan nama guru; asingkan dengan koma jika lebih seorang."
+    required>
+</div>
+
+        <fieldset
+          class="medan penuh aspek-bimbingan"
+          aria-describedby="notaAspek">
+
+          <legend>Aspek bimbingan *</legend>
+
+          <p class="nota" id="notaAspek">
+            Pilih sekurang-kurangnya satu.
+            Boleh pilih lebih daripada satu.
+          </p>
+
+          <div class="aspek-grid">
+<label class="aspek-pilihan"><input type="checkbox" name="aspek" value="PSO"><span>PSO</span></label>
+            <label class="aspek-pilihan">
+              <input
+                type="checkbox"
+                name="aspek"
+                value="Standard 3.1.2">
+              <span>Standard 3.1.2</span>
+            </label>
+
+            <label class="aspek-pilihan">
+              <input type="checkbox" name="aspek" value="Standard 4">
+              <span>Standard 4</span>
+            </label>
+
+            <label class="aspek-pilihan">
+              <input type="checkbox" name="aspek" value="PBD">
+              <span>PBD</span>
+            </label>
+
+            <label class="aspek-pilihan">
+              <input type="checkbox" name="aspek" value="NILAM">
+              <span>NILAM</span>
+            </label>
+
+            <label class="aspek-pilihan">
+              <input type="checkbox" name="aspek" value="PSS">
+              <span>PSS</span>
+            </label>
+
+            <label class="aspek-pilihan">
+              <input type="checkbox" name="aspek" value="Literasi">
+              <span>Literasi</span>
+            </label>
+
+            <label class="aspek-pilihan">
+              <input type="checkbox" name="aspek" value="Numerasi">
+              <span>Numerasi</span>
+            </label>
+
+            <label class="aspek-pilihan">
+              <input type="checkbox" name="aspek" value="Digital">
+              <span>Digital</span>
+            </label>
+
+            <label class="aspek-pilihan">
+              <input type="checkbox" name="aspek" value="PLaN">
+              <span>PLaN</span>
+            </label>
+
+            <label class="aspek-pilihan">
+  <input type="checkbox" name="aspek" value="Pengurusan PPKI">
+  <span>Pengurusan PPKI</span>
+</label>
+
+<label class="aspek-pilihan">
+  <input type="checkbox" name="aspek" value="j-QAF">
+  <span>j-QAF</span>
+</label>
+
+<label class="aspek-pilihan">
+  <input type="checkbox" name="aspek" value="ADNI">
+  <span>ADNI</span>
+</label>
+
+<label class="aspek-pilihan">
+  <input type="checkbox" name="aspek" value="Pemulihan">
+  <span>Pemulihan</span>
+</label>
+
+<label class="aspek-pilihan">
+  <input type="checkbox" name="aspek" value="STEM">
+  <span>STEM</span>
+</label>
+
+<label class="aspek-pilihan">
+  <input type="checkbox" name="aspek" value="KBAT">
+  <span>KBAT</span>
+</label>
+
+<label class="aspek-pilihan">
+  <input type="checkbox" name="aspek" value="PAPR">
+  <span>PAPR</span>
+</label>
+
+<label class="aspek-pilihan">
+  <input type="checkbox" name="aspek" value="PASM">
+  <span>PASM</span>
+</label>
+          </div>
+        </fieldset>
+
+        <div class="medan penuh">
+          <label for="gambar">Gambar sekolah / dokumentasi</label>
+
+          <input
+            id="gambar"
+            type="file"
+            accept="image/jpeg,image/png,image/webp">
+
+          <p class="nota">
+            Pilihan. Satu gambar JPG, PNG atau WebP,
+            maksimum 5 MB.
+          </p>
+
+          <p id="maklumatGambar" class="nota"></p>
+
+          <img
+            id="pratonton"
+            alt="Pratonton gambar dipilih"
+            hidden>
+        </div>
+      </div>
+
+      <div class="tindakan">
+        <button type="submit" id="hantar" disabled>
+          Hantar Rekod Bimbingan
+        </button>
+
+        <button type="button" id="kosongkan" class="sekunder">
+          Kosongkan
+        </button>
+
+        <button type="button" id="cuba" class="sekunder" hidden>
+          Muat Semula Senarai Pegawai
+        </button>
+      </div>
+
+      <p id="mesej" role="status" aria-live="polite">
+        Sedang membaca senarai pegawai…
+      </p>
+    </form>
+
+    <footer>
+      SEKTOR PEMBELAJARAN<br>
+      PEJABAT PENDIDIKAN DAERAH HULU SELANGOR
+    </footer>
+  </main>
+</div>
+
+  <script>
+    (function() {
+      'use strict';
+
+      const borang = document.getElementById('borang');
+      const pegawai = document.getElementById('pegawai');
+      const tarikh = document.getElementById('tarikh');
+      const gambar = document.getElementById('gambar');
+      const pratonton = document.getElementById('pratonton');
+      const mesej = document.getElementById('mesej');
+      const hantar = document.getElementById('hantar');
+      const kosongkan = document.getElementById('kosongkan');
+      const cuba = document.getElementById('cuba');
+
+      const aspekInputs = Array.from(
+        borang.querySelectorAll('input[name="aspek"]')
+      );
+
+      const namaBulan = [
+        'Januari', 'Februari', 'Mac', 'April',
+        'Mei', 'Jun', 'Julai', 'Ogos',
+        'September', 'Oktober', 'November', 'Disember'
+      ];
+
+      let senarai = [];
+      let sibuk = false;
+      let sedangMuatPegawai = false;
+      let sedia = false;
+      let urlGambar = '';
+      let idPermintaan = buatId();
+      let pernahHantar = false;
+      let pengesahanAktif = false;
+      let versiSesi = 0;
+
+      function tandakanPerubahan() {
+        if (pernahHantar && !sibuk) {
+          idPermintaan = buatId();
+          pernahHantar = false;
+        }
+      }
+
+      borang.addEventListener('input', tandakanPerubahan);
+      borang.addEventListener('change', tandakanPerubahan);
+
+      function buatId() {
+        if (window.crypto && crypto.randomUUID) {
+          return crypto.randomUUID();
+        }
+
+        return Date.now().toString(36) + '-' +
+          Math.random().toString(36).slice(2) + '-' +
+          Math.random().toString(36).slice(2);
+      }
+
+      function maklum(teks, kelas) {
+        mesej.textContent = teks;
+        mesej.className = kelas || '';
+      }
+
+      function ralatTeks(ralat) {
+        return ralat && ralat.message
+          ? ralat.message
+          : String(ralat);
+      }
+
+      function tetapkanSibuk(nilai) {
+        sibuk = nilai;
+        borang.setAttribute('aria-busy', String(nilai));
+
+        borang.querySelectorAll(
+          'input, select, textarea, button'
+        ).forEach(function(item) {
+          item.disabled = nilai;
+        });
+
+        if (!nilai) {
+          pegawai.disabled = !sedia;
+          hantar.disabled = !sedia;
+          cuba.disabled = sedangMuatPegawai;
+        }
+
+        hantar.textContent = nilai
+          ? 'Sedang menghantar…'
+          : 'Hantar Rekod Bimbingan';
+      }
+
+      function kemasKiniJawatan() {
+        const pilihan = senarai.find(function(p) {
+          return p.id === pegawai.value;
+        });
+
+        document.getElementById('jawatan').textContent =
+          pilihan ? pilihan.jawatan : '';
+      }
+
+      function kemasKiniTarikh() {
+        const bahagian = tarikh.value.split('-');
+
+        document.getElementById('tarikhPaparan').textContent =
+          bahagian.length === 3
+            ? 'Tarikh Bimbingan: ' +
+              Number(bahagian[2]) + ' ' +
+              namaBulan[Number(bahagian[1]) - 1] + ' ' +
+              bahagian[0]
+            : '';
+      }
+
+      function aspekDipilih() {
+        return aspekInputs
+          .filter(function(item) {
+            return item.checked;
+          })
+          .map(function(item) {
+            return item.value;
+          });
+      }
+
+      function semakAspek() {
+        aspekInputs[0].setCustomValidity(
+          aspekDipilih().length
+            ? ''
+            : 'Sila pilih sekurang-kurangnya satu aspek bimbingan.'
+        );
+      }
+
+      function buangPratonton() {
+        if (urlGambar) {
+          URL.revokeObjectURL(urlGambar);
+          urlGambar = '';
+        }
+
+        pratonton.removeAttribute('src');
+        pratonton.hidden = true;
+
+        document.getElementById('maklumatGambar').textContent = '';
+      }
+
+      function semakFail(fail) {
+        if (!fail) return;
+
+        if (!['image/jpeg', 'image/png', 'image/webp']
+          .includes(fail.type)) {
+          throw new Error('Gunakan gambar JPG, PNG atau WebP.');
+        }
+
+        if (!fail.size) {
+          throw new Error('Fail gambar kosong.');
+        }
+
+        if (fail.size > 5 * 1024 * 1024) {
+          throw new Error('Gambar melebihi had maksimum 5 MB.');
+        }
+      }
+
+      function bacaFail(fail) {
+        if (!fail) return Promise.resolve(null);
+
+        return new Promise(function(resolve, reject) {
+          const pembaca = new FileReader();
+
+          pembaca.onload = function() {
+            const hasil = String(pembaca.result || '');
+            const pemisah = hasil.indexOf(',');
+
+            if (pemisah < 0) {
+              reject(new Error('Data gambar tidak dapat dibaca.'));
+              return;
+            }
+
+            resolve({
+              mime: fail.type,
+              base64: hasil.slice(pemisah + 1)
+            });
+          };
+
+          pembaca.onerror = function() {
+            reject(new Error('Gambar tidak dapat dibaca.'));
+          };
+
+          pembaca.onabort = function() {
+            reject(new Error('Pembacaan gambar dibatalkan.'));
+          };
+
+          pembaca.readAsDataURL(fail);
+        });
+      }
+
+      function resetBorang() {
+        borang.reset();
+        buangPratonton();
+        kemasKiniJawatan();
+        kemasKiniTarikh();
+        semakAspek();
+        idPermintaan = buatId();
+        pernahHantar = false;
+      }
+
+      function muatPegawai() {
+        if (!pengesahanAktif || sibuk || sedangMuatPegawai) return;
+        const sesiPermintaan = versiSesi;
+
+        sedangMuatPegawai = true;
+        sedia = false;
+        pegawai.disabled = true;
+        hantar.disabled = true;
+        cuba.disabled = true;
+
+        maklum('Sedang membaca senarai pegawai…');
+
+        function gagal(ralat) {
+          if (sesiPermintaan !== versiSesi) return;
+          sedangMuatPegawai = false;
+          cuba.disabled = false;
+          cuba.hidden = false;
+          maklum(ralatTeks(ralat), 'ralat');
+        }
+
+        try {
+          google.script.run
+            .withSuccessHandler(function(hasil) {
+              if (sesiPermintaan !== versiSesi) return;
+              try {
+                if (!Array.isArray(hasil) || !hasil.length) {
+                  throw new Error(
+                    'Tiada pegawai berdaftar. ' +
+                    'Isi tab PEGAWAI_BIMBINGAN dahulu.'
+                  );
+                }
+
+                senarai = hasil;
+
+                pegawai.replaceChildren(
+                  new Option('Pilih pegawai pembimbing', '')
+                );
+
+                hasil.forEach(function(p) {
+                  pegawai.appendChild(new Option(p.nama, p.id));
+                });
+
+                sedangMuatPegawai = false;
+                sedia = true;
+                pegawai.disabled = false;
+                hantar.disabled = false;
+                cuba.disabled = false;
+                cuba.hidden = true;
+
+                kemasKiniJawatan();
+                maklum('Sila lengkapkan maklumat bertanda *.');
+
+              } catch (ralat) {
+                gagal(ralat);
+              }
+            })
+            .withFailureHandler(gagal)
+            .senaraiPegawaiBorang();
+
+        } catch (ralat) {
+          gagal(ralat);
+        }
+      }
+
+      pegawai.addEventListener('change', kemasKiniJawatan);
+      tarikh.addEventListener('input', kemasKiniTarikh);
+
+      aspekInputs.forEach(function(item) {
+        item.addEventListener('change', semakAspek);
+      });
+
+      gambar.addEventListener('change', function() {
+        buangPratonton();
+
+        try {
+          const fail = gambar.files[0];
+          semakFail(fail);
+
+          if (fail) {
+            urlGambar = URL.createObjectURL(fail);
+            pratonton.src = urlGambar;
+            pratonton.hidden = false;
+
+            document.getElementById('maklumatGambar').textContent =
+              fail.name + ' • ' +
+              (fail.size / (1024 * 1024)).toFixed(2) + ' MB';
+          }
+
+          maklum('');
+
+        } catch (ralat) {
+          gambar.value = '';
+          maklum(ralatTeks(ralat), 'ralat');
+        }
+      });
+
+      pratonton.addEventListener('error', function() {
+        buangPratonton();
+        gambar.value = '';
+
+        maklum(
+          'Gambar tidak dapat dipaparkan. Pilih gambar lain.',
+          'ralat'
+        );
+      });
+
+      kosongkan.addEventListener('click', function() {
+        if (sibuk) return;
+
+        resetBorang();
+
+        maklum(
+          sedia
+            ? 'Borang dikosongkan.'
+            : 'Senarai pegawai belum tersedia. Klik muat semula.'
+        );
+      });
+
+      cuba.addEventListener('click', muatPegawai);
+
+      borang.addEventListener('submit', async function(event) {
+        event.preventDefault();
+
+        if (!pengesahanAktif || sibuk || !sedia) return;
+
+        semakAspek();
+
+        if (!borang.reportValidity()) return;
+
+        try {
+          const fail = gambar.files[0];
+          semakFail(fail);
+
+          const data = {
+            pegawaiId: pegawai.value,
+            sekolah: document.getElementById('sekolah').value.trim(),
+            tarikh: tarikh.value,
+            guru: document.getElementById('guru').value.trim(),
+            aspek: aspekDipilih().join(', '),
+            idPermintaan: idPermintaan
+          };
+
+          if (
+            !data.pegawaiId ||
+            !data.sekolah ||
+            !data.tarikh ||
+            !data.guru ||
+            !data.aspek
+          ) {
+            throw new Error('Sila lengkapkan semua medan wajib.');
+          }
+
+          tetapkanSibuk(true);
+          maklum('Sedang menyimpan rekod bimbingan…');
+
+          data.gambar = await bacaFail(fail);
+          if (!pengesahanAktif) {
+            throw new Error('Sesi tamat. Log masuk semula sebelum menghantar.');
+          }
+          pernahHantar = true;
+
+          google.script.run
+            .withSuccessHandler(function(hasil) {
+              tetapkanSibuk(false);
+
+              if (!hasil || !hasil.berjaya) {
+                maklum(
+                  'Penghantaran belum dapat disahkan. Cuba semula.',
+                  'ralat'
+                );
+                return;
+              }
+
+              resetBorang();
+
+              maklum(
+                hasil.mesej + ' ID rekod: ' + hasil.id,
+                'berjaya'
+              );
+            })
+            .withFailureHandler(function(ralat) {
+              tetapkanSibuk(false);
+
+              maklum(
+                ralatTeks(ralat) +
+                ' Maklumat borang dikekalkan untuk dicuba semula.',
+                'ralat'
+              );
+            })
+            .hantarBorangKunjung(data);
+
+        } catch (ralat) {
+          tetapkanSibuk(false);
+          maklum(ralatTeks(ralat), 'ralat');
+        }
+      });
+
+      window.addEventListener('ppdhs:login', function() {
+        versiSesi++;
+        pengesahanAktif = true;
+        sedangMuatPegawai = false;
+        muatPegawai();
+      });
+
+      window.addEventListener('ppdhs:logout', function() {
+        versiSesi++;
+        pengesahanAktif = false;
+        sedia = false;
+        sedangMuatPegawai = false;
+        pegawai.disabled = true;
+        hantar.disabled = true;
+      });
+
+      semakAspek();
+    })();
+  </script>
+</body>
+</html>
